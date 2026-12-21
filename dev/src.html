@@ -783,7 +783,7 @@ function layoutWall(F){
   {const gs=+w.gS||0,ge=+w.gE||0;sB+=gs;eB+=ge;sU+=gs;eU+=ge}
   if(out.cn)out.corner.push(out.cn.side==='s'?[0,out.cn.a]:[L-out.cn.a,L]);
   const ops=w.o||[],dB=ops.filter(isBlk).map(o=>[o.x,o.x+o.w]).sort((a,b)=>a[0]-b[0]);
-  let x=sB;w.b.forEach((m,i)=>{for(const [a,b] of dB)if(x<b&&x+m.w>a)x=b;out.b.push({...m,i,x,tall:!!T[m.t].tall});x+=m.w});
+  let x=sB;w.b.forEach((m,i)=>{const e0=x;x+=m.ox||0;const x1=x;for(const [a,b] of dB)if(x<b&&x+m.w>a)x=b;if(m.ox>0&&x===x1&&!dB.some(([a,b])=>a<x&&b>e0)){if(m.ox<=150){const pv=w.b[i-1],tl=!!T[m.t].tall&&(!pv||!!T[pv.t].tall);out.fill.push({r:'b',x:e0,w:m.ox,tall:tl,th:tl?topOf(m):0,td:dim(m).d});out.msg.push(`벽${F.i+1} 하부 장 사이 ${m.ox}mm 필러 자동 추가`)}else out.msg.push(`벽${F.i+1} 하부 장 사이 ${m.ox}mm 비어 있음`)}out.b.push({...m,i,x,tall:!!T[m.t].tall});x+=m.w});
   const left=L-eB-x,lab=`벽${F.i+1}`,ctrH=g.kick+g.bodyH+g.topT;
   ops.forEach((o,j)=>{const nm=OPK[o.k]||'문';if(o.x<0||o.x+o.w>L)out.warn.push(`${lab} ${nm} ${j+1}이 벽 밖으로 나갑니다.`);
     if(o.k==='win'&&o.y<ctrH&&out.b.some(m=>!m.tall&&m.x<o.x+o.w&&m.x+m.w>o.x))out.warn.push(`${lab} 창문 아래 높이 ${o.y}mm가 상판 높이 ${ctrH}mm보다 낮습니다.`);
@@ -803,6 +803,10 @@ function layoutWall(F){
   const tf=out.fill.find(f=>f.tall),end=tf?tf.x:L-eU;if(end>c)fr.push([c,end]);out.ufr=fr.map(r=>r.slice());
   let k=0,cur=fr[0]?fr[0][0]:0;
   w.u.forEach((m,i)=>{
+    if(m.ox>0&&k<fr.length){const wx=cur+m.ox;let q=k;while(q<fr.length&&!(wx>=fr[q][0]-1&&wx+m.w<=fr[q][1]+1))q++;
+      if(q===k){if(m.ox<=150)out.fill.push({r:'u',x:cur,w:m.ox});cur=wx}
+      else if(q<fr.length){const rs=fr[k][1]-cur;if(rs>0&&rs<=150&&cur>fr[k][0])out.fill.push({r:'u',x:cur,w:rs});k=q;cur=wx}
+      else if(cur+m.w<=fr[k][1])cur=fr[k][1]-m.w}
     while(k<fr.length&&cur+m.w>fr[k][1]){if(fr[k][1]-cur>0&&fr[k][1]-cur<=150&&cur>fr[k][0])out.fill.push({r:'u',x:cur,w:fr[k][1]-cur});k++;cur=fr[k]?fr[k][0]:0}
     if(k>=fr.length){out.warn.push(`${lab} 상부장 ${i+1}번(${T[m.t].n} ${m.w})이 들어갈 자리가 없습니다.`);return}
     out.u.push({...m,i,x:cur});cur+=m.w});
@@ -1761,7 +1765,7 @@ function selPanel(A){
     $('sL').onclick=()=>{if(i>0){push();[A2[i-1],A2[i]]=[A2[i],A2[i-1]];sel.i--;render()}};
     $('sR').onclick=()=>{if(i<A2.length-1){push();[A2[i+1],A2[i]]=[A2[i],A2[i+1]];sel.i++;render()}};
     $('sC').onclick=()=>{push();A2.splice(i+1,0,{...m});sel.i++;render()};
-    $('sX').onclick=()=>{push();A2.splice(i,1);sel=null;render()};$('sN').onclick=()=>{sel=null;render()};
+    $('sX').onclick=()=>{push();delKeep(sel.w,sel.r,[i]);sel=null;render();keepNote()};$('sN').onclick=()=>{sel=null;render()};
   }else if(F){
     $('selBox').innerHTML=`<h2>선택한 벽 <small>벽${S.cw+1}</small></h2><div class="box">
       <div class="g2"><label>벽 길이<input id="wL" type="number" step="10" min="600" max="12000" value="${F.len}"></label><label>장 개수<input type="text" readonly value="하부 ${w.b.length} · 상부 ${w.u.length}"></label></div>
@@ -2142,7 +2146,14 @@ function pasteClip(){if(!clip)return;const w=S.walls[S.cw];if(!w&&clip.r!=='pr')
   else if(clip.r==='pr'){S.props.push({...clip.item,x:clip.item.x+300,y:clip.item.y+300});clip.item={...S.props[S.props.length-1]};sel={w:-1,r:'pr',i:S.props.length-1}}
   else{const F=frames()[S.cw],it={...clip.item};if(it.x!==undefined)it.x=cl(it.x+(clip.r==='p'?0:100),0,F.len-(it.w&&clip.r!=='f'?Math.min(it.w,F.len):0));w[clip.r].push(it);sel={w:S.cw,r:clip.r,i:w[clip.r].length-1}}
   render()}
-function delSel(){if(MS.length>1){msDel();return}if(!sel)return;push();if(sel.r==='pr')S.props.splice(sel.i,1);else if(sel.r!=='c')S.walls[sel.w][sel.r].splice(sel.i,1);sel=null;render()}
+/* 장을 지워도 옆 장은 제자리에: 지운 만큼 다음 장 앞 간격(ox)으로 남김 */
+function delKeep(w,r,ids){const arr=S.walls[w]&&S.walls[w][r];if(!arr)return;ids=[...new Set(ids)].sort((a,b)=>b-a);
+  if(r!=='b'&&r!=='u'){ids.forEach(i=>arr.splice(i,1));return}
+  let L0=null;try{L0=layoutAll().Ls[w]}catch(e){}const pos=new Map();if(L0)L0[r].forEach(m=>pos.set(arr[m.i],m.x));
+  ids.forEach(i=>arr.splice(i,1));if(!L0)return;const lo=Math.min(...ids);
+  for(let j=lo;j<arr.length;j++){const o=pos.get(arr[j]);if(o===undefined)continue;const m=layoutAll().Ls[w][r].find(q=>q.i===j);if(!m)continue;const d=Math.round(o-m.x);if(d>0)arr[j].ox=(arr[j].ox||0)+d}}
+function keepNote(){note('지운 자리는 비워 두었습니다. 옆 장은 그대로입니다. (되돌리기: Ctrl+Z)')}
+function delSel(){if(MS.length>1){msDel();return}if(!sel)return;push();if(sel.r==='pr')S.props.splice(sel.i,1);else if(sel.r!=='c'){const r=sel.r;delKeep(sel.w,r,[sel.i]);if(r==='b'||r==='u'){sel=null;render();keepNote();return}}sel=null;render()}
 function nudge(dx,dy,big){if(!sel)return;const st=big?100:10;
   if(sel.r==='pr'){push();const p=S.props[sel.i];p.x+=dx*st;p.y+=dy*st;render();return}if(!dx)return;
   if(sel.r==='o'||sel.r==='f'){push();const it=S.walls[sel.w][sel.r][sel.i],F=frames()[sel.w];it.x=cl(it.x+dx*st,0,F.len-(sel.r==='o'?it.w:0));render();return}
@@ -2335,7 +2346,7 @@ function fitU(wi){const L=LA&&LA.Ls[wi],w=S.walls[wi];if(!L||!w)return;const fr=
 /* ---- 여러 개 선택 ---- */
 function msToggle(k){if(!MS.length&&sel&&(sel.r==='b'||sel.r==='u'))MS=[`${sel.w},${sel.r},${sel.i}`];const j=MS.indexOf(k);if(j>=0)MS.splice(j,1);else MS.push(k);const [a,r,b]=k.split(',');S.cw=+a;sel=MS.length?{w:+a,r,i:+b}:null;if(MS.length<2&&!MSon){sel=MS.length?sel:null}render()}
 const msItems=()=>MS.map(k=>{const [a,r,b]=k.split(',');return {w:+a,r,i:+b,m:S.walls[+a][r][+b]}}).filter(x=>x.m);
-function msDel(){const l=msItems().sort((p,q)=>q.i-p.i);push();l.forEach(x=>S.walls[x.w][x.r].splice(x.i,1));MS=[];MSon=false;sel=null;render();note(`${l.length}개를 지웠습니다.`)}
+function msDel(){const l=msItems().sort((p,q)=>q.i-p.i);push();const gk={};l.forEach(x=>(gk[x.w+','+x.r]=gk[x.w+','+x.r]||{w:x.w,r:x.r,i:[]}).i.push(x.i));Object.values(gk).forEach(o=>delKeep(o.w,o.r,o.i));MS=[];MSon=false;sel=null;render();note(`${l.length}개를 지웠습니다.`)}
 function msDup(){const l=msItems(),g={};l.forEach(x=>{const k=x.w+','+x.r;(g[k]=g[k]||[]).push(x)});push();const nk=[];
   Object.values(g).forEach(a=>{a.sort((p,q)=>p.i-q.i);const at=a[a.length-1].i+1;S.walls[a[0].w][a[0].r].splice(at,0,...a.map(x=>({...x.m})));a.forEach((x,j)=>nk.push(`${x.w},${x.r},${at+j}`))});MS=nk;render()}
 function msPanel(){const l=msItems(),ws=[...new Set(l.map(x=>x.m.w))];
@@ -2609,7 +2620,7 @@ function runCmd(raw){const q=raw.trim(),z=q.replace(/\s/g,'');if(!q)return;const
   if(/배수|가스/.test(z)&&/맞춰|맞추|옮겨/.test(z)){const gas=/가스/.test(z);let r=false;S.walls.forEach((w,wi)=>{if(r===false||r==='same'){const x=fxSnap(wi,gas?'cook':'sink',gas?'gas':'drain');if(x!==false)r=x}});return r===false?no(gas?'가스 위치나 쿡탑장이 없습니다':'배수 위치나 싱크장이 없습니다'):r==='same'?ok('지금 자리가 가장 가깝습니다'):ok(`${gas?'쿡탑장':'싱크장'}을 ${gas?'가스':'배수'} 쪽으로 옮겼습니다 (차이 ${r}mm)`)}
   if(/채워|채우/.test(z)){const wi=S.cw;autoFill(wi,'b');autoFill(wi,'u');return $('cmdQ').value=''}
   const k=findT(z),wv=(z.match(/(\d{3,4})(mm|으로|로|$)/)||[])[1];
-  if(/(지워|삭제|빼)/.test(z)){if(k){const w=S.walls[S.cw],r=T[k].r,j=w&&w[r].map(x=>x.t).lastIndexOf(k);if(j>=0){push();w[r].splice(j,1);sel=null;render();return ok(`벽${S.cw+1}의 ${T[k].n}을 뺐습니다`)}return no(`벽${S.cw+1}에 ${T[k].n}이 없습니다`)}if(sel){delSel();return ok('선택한 것을 지웠습니다')}return no('무엇을 지울지 장 이름을 같이 적어 주세요')}
+  if(/(지워|삭제|빼)/.test(z)){if(k){const w=S.walls[S.cw],r=T[k].r,j=w&&w[r].map(x=>x.t).lastIndexOf(k);if(j>=0){push();delKeep(S.cw,r,[j]);sel=null;render();return ok(`벽${S.cw+1}의 ${T[k].n}을 뺐습니다`)}return no(`벽${S.cw+1}에 ${T[k].n}이 없습니다`)}if(sel){delSel();return ok('선택한 것을 지웠습니다')}return no('무엇을 지울지 장 이름을 같이 적어 주세요')}
   if(k&&/(더|추가|넣어|하나|개)/.test(z)&&!wv){const w=S.walls[S.cw];if(!w)return no('벽을 먼저 만들어 주세요');const r=T[k].r,c=numK(z);push();for(let x=0;x<c;x++)w[r].push({t:k,w:T[k].w});sel={w:S.cw,r,i:w[r].length-1};render();return ok(`벽${S.cw+1}에 ${T[k].n} ${c}개를 넣었습니다`)}
   if(wv){const W=+wv;if(W<150||W>3000)return no('폭은 150~3000mm 사이로 적어 주세요');let tg=null;
     if(k){const order=[S.cw,...S.walls.map((_,i)=>i).filter(i=>i!==S.cw)];for(const wi of order){const w=S.walls[wi];for(const r of ['b','u']){const j=(w[r]||[]).findIndex(x=>x.t===k);if(j>=0){tg={wi,r,j};break}}if(tg)break}}
