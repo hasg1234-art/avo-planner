@@ -189,6 +189,19 @@ details.nb{margin-top:6px;font-size:13px}details.nb summary{cursor:pointer;color
 .recent{margin:6px 0}.recent .rc{display:flex;gap:6px;flex-wrap:wrap}
 @media(max-width:700px){#dimBig{display:inline-flex}}
 @media(orientation:landscape) and (max-height:560px){header{flex-wrap:nowrap!important;overflow-x:auto;padding-top:4px!important;padding-bottom:4px!important}header>*{flex:none}#easyBar{flex-wrap:nowrap!important;overflow-x:auto;padding:4px 10px}#easyBar>*{flex:none}#leftChip,#liveTot .gr,#liveTot small,#easyBar .sp{display:none!important}#easyBar .cmdW{min-width:260px}#mNav{display:none!important}#rvChip{display:inline-flex!important}#hud .vbar{display:none!important}#hud.rv .vbar{display:flex!important;flex-basis:100%}main{grid-template-columns:minmax(0,1fr) 340px!important;grid-template-areas:"view prop" "lib prop" "out out"!important}#view{height:calc(100vh - 20px)!important;position:sticky;top:0}.prop{max-height:100vh;overflow:auto}#mNav{display:none!important}#oneBar{bottom:10px;right:350px}}
+
+/* ==== 첫 화면: 내 현장 ==== */
+#home{position:fixed;inset:0;z-index:70;background:var(--bg);overflow:auto;animation:fadeUp .25s}#home[hidden]{display:none}
+.hmW{max-width:1080px;margin:0 auto;padding:22px 18px 90px}.hmT{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.hmT>div{flex:1;min-width:180px}.hmT b{font-size:26px;letter-spacing:-.02em}.hmT small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.hmT .pri{background:var(--gd);color:#fff;border-color:var(--gd);font-weight:700;min-height:42px;padding:0 18px}
+.hmF{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 12px}.hmF input{flex:1;min-width:200px;min-height:40px;border:1px solid var(--ln);border-radius:12px;padding:0 12px;background:var(--pan);color:var(--ink);font-size:14px}.hmF select{min-height:40px;width:auto}
+#hmL{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.hc{background:var(--pan);border:1px solid var(--ln);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.hc .th{aspect-ratio:16/10;background:#fff;display:grid;place-items:center;cursor:pointer;border-bottom:1px solid var(--ln)}.hc .th img{width:100%;height:100%;object-fit:contain}.hc .th span{color:#aaa;font-size:12px}
+.hc .bd{padding:10px 12px;display:flex;flex-direction:column;gap:4px;flex:1}.hc .nm{display:flex;align-items:center;gap:6px}.hc .nm b{font-size:15px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.hc .nm input{flex:1;min-height:30px;font-size:14px;border:1px solid var(--gd);border-radius:8px;padding:0 8px}
+.hc .ed2{border:0;background:none;padding:2px 6px;min-height:28px;font-size:14px;color:var(--mut)}.hc .mt{font-size:12px;color:var(--mut)}.hc .ac{display:flex;gap:6px;margin-top:6px}.hc .ac button{flex:1;min-height:34px;font-size:13px}.hc .ac .go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}.hc .ac .del{flex:none;padding:0 10px}
+.hc .stg{display:inline-block;font-size:11px;color:#fff;border-radius:6px;padding:1px 6px;margin-right:4px}.hmC{margin-top:18px;color:var(--mut)}.hmE{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+header h1{cursor:text}header h1 input{font:inherit;font-size:inherit;border:1px solid var(--gd);border-radius:8px;padding:0 6px;width:min(320px,50vw);background:var(--pan);color:var(--ink)}
+@media(max-width:700px){#hmL{grid-template-columns:1fr 1fr;gap:8px}.hmT b{font-size:22px}.hc .ac button{font-size:12px;min-height:32px}.hmF .seg{order:3;width:100%;overflow-x:auto}}
 /* ==== 모바일 정리 ==== */
 #rvChip{display:none}.mOnly{display:none}@media(max-width:700px){.mOnly{display:block}}
 @media(max-width:700px){
@@ -284,7 +297,13 @@ body.simple .lib,body.simple .prop,body.simple #custCard{display:none!important}
 </head>
 <body>
 <div id="splash" aria-hidden="true"><img alt="" src="data:image/png;base64,__LOGO__"><div>주방 설계 시험판</div><i></i></div>
-<div id="oneBar" hidden><span id="obT"></span><button data-ob="l">◀</button><button data-ob="r">▶</button><button data-ob="wm">폭−</button><button data-ob="wp">폭+</button><button data-ob="dup">복제</button><button data-ob="del" class="del">삭제</button><button data-ob="x">✕</button></div><div id="pickS" hidden><div class="psH"><b>장 고르기</b><span class="note keep" id="psW"></span><button id="psX">닫기</button></div><div id="psR"></div><div id="psL"></div></div><nav id="mNav" aria-label="화면 이동"><button data-mn="#view">화면</button><button data-mn=".lib">장 고르기</button><button data-mn=".prop">설정</button><button data-mn=".out">견적 · 출력</button></nav>
+<div id="oneBar" hidden><span id="obT"></span><button data-ob="l">◀</button><button data-ob="r">▶</button><button data-ob="wm">폭−</button><button data-ob="wp">폭+</button><button data-ob="dup">복제</button><button data-ob="del" class="del">삭제</button><button data-ob="x">✕</button></div><div id="pickS" hidden><div class="psH"><b>장 고르기</b><span class="note keep" id="psW"></span><button id="psX">닫기</button></div><div id="psR"></div><div id="psL"></div></div><div id="home" hidden><div class="hmW">
+ <div class="hmT"><div><b>내 현장</b><small id="hmN"></small></div><button id="hmNew" class="pri">+ 새로 설계하기</button><button id="hmX">설계 화면으로</button></div>
+ <div class="hmF"><input id="hmQ" placeholder="현장 이름 · 고객 · 전화번호로 찾기" aria-label="현장 찾기"><div class="seg" id="hmP"><button data-hp="7">1주일</button><button data-hp="30">1개월</button><button data-hp="90">3개월</button><button data-hp="180">6개월</button><button data-hp="0" class="on">전체</button></div><select id="hmS" aria-label="진행 단계"><option value="">모든 단계</option></select></div>
+ <div id="hmL"></div>
+ <label class="chk hmC"><input id="hmOn" type="checkbox" checked>앱을 열 때 이 화면부터 보기</label>
+</div></div>
+<nav id="mNav" aria-label="화면 이동"><button data-mn="#view">화면</button><button data-mn=".lib">장 고르기</button><button data-mn=".prop">설정</button><button data-mn=".out">견적 · 출력</button></nav>
 <header>
   <img alt="AVO KITCHEN" src="data:image/png;base64,__LOGO__">
   <div><h1>주방 설계 시험판</h1><small>벽 그리기 → 장 배치 → 3D · 정면도 · 견적서 · 발주서</small></div>
@@ -302,7 +321,7 @@ body.simple .lib,body.simple .prop,body.simple #custCard{display:none!important}
     <label class="chk" style="margin:8px 4px 2px"><input type="checkbox" id="accChk">오른쪽 설정은 한 번에 하나만 열기</label>
   </div></div>
   <button id="goQuote" class="ed">견적보기</button>
-  <button id="pjOpen" class="ed">현장 목록 · 저장</button>
+  <button id="homeB" class="ed" title="내 현장 목록 (첫 화면)">🏠 내 현장</button><button id="pjOpen" class="ed">현장 목록 · 저장</button>
   <button id="custBtn" class="ed">고객 보기</button>
   <button id="custX" class="cx">편집으로 돌아가기</button>
 </header>
@@ -2066,7 +2085,8 @@ function loadState(o){S={...fresh(),...o,P:{...P0,...(o.P||{})},info:{...INFO0,.
 function openPJ(id,l){const p=l.find(x=>x.id===id);if(!p)return;try{const o=JSON.parse(p.data);loadState(o);S.pid=id;$('pjName').value=p.name||'';render();$('pjDlg').close()}catch(e){$('pjStat').textContent='이 현장을 열지 못했습니다.'}}
 $('pjSave').onclick=async()=>{if(pjBusy)return;pjBusy=true;const b=$('pjSave');b.textContent='저장 중…';
   try{chgRec(true);const C=house().C,id=S.pid||('p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));S.pid=id;
-    const rec={id,name:$('pjName').value.trim()||S.info.site||S.info.cust||'새 현장',cust:S.info.cust||'',tel:S.info.tel||'',addr:S.info.addr||'',stage:S.info.stage||'상담',mgr:S.info.own||S.co.mgr||'',total:Math.round(C.tot),margin:Math.round(margin(C).m),asOpen:(S.info.as||[]).filter(a=>!a.done).length,unpaid:payInfo(C).left,cdate:S.info.date||'',next:((S.info.cons||[]).slice(-1)[0]||{}).next||'',appr:S.info.apprAt||'',am:actM(C),wEnd:S.info.to||S.info.from?addM(S.info.to||S.info.from,wMon()):'',src:S.info.src||'',ref:S.info.ref||'',dr:S.info.dr||'',disc:+S.info.disc||0,star:S.info.star||'',pays:payInfo(C).rows.map(([k,l,a])=>({k,l,a,ok:!!((S.info.paid||{})[k]||{}).ok,d:((S.info.paid||{})[k]||{}).d||''})),team:S.info.team||'',updated:Date.now(),data:JSON.stringify(S)};
+    let thumb='';try{thumb=await pjThumb()}catch(e){}
+    const rec={id,thumb,name:$('pjName').value.trim()||S.info.site||S.info.cust||'새 현장',cust:S.info.cust||'',tel:S.info.tel||'',addr:S.info.addr||'',stage:S.info.stage||'상담',mgr:S.info.own||S.co.mgr||'',total:Math.round(C.tot),margin:Math.round(margin(C).m),asOpen:(S.info.as||[]).filter(a=>!a.done).length,unpaid:payInfo(C).left,cdate:S.info.date||'',next:((S.info.cons||[]).slice(-1)[0]||{}).next||'',appr:S.info.apprAt||'',am:actM(C),wEnd:S.info.to||S.info.from?addM(S.info.to||S.info.from,wMon()):'',src:S.info.src||'',ref:S.info.ref||'',dr:S.info.dr||'',disc:+S.info.disc||0,star:S.info.star||'',pays:payInfo(C).rows.map(([k,l,a])=>({k,l,a,ok:!!((S.info.paid||{})[k]||{}).ok,d:((S.info.paid||{})[k]||{}).d||''})),team:S.info.team||'',updated:Date.now(),data:JSON.stringify(S)};
     if(DB&&!navigator.onLine&&window.__avoQ&&window.__avoQ(rec)){b.textContent='임시 저장 ✓';$('pjStat').textContent='인터넷이 없어 이 기기에 임시 저장했습니다. 연결되면 자동으로 공용 저장소에 올라갑니다.';return}
     if(DB){const {id:_,...body}=rec;await DB.doc('projects/'+id).set(body)}else{const l=localList().filter(p=>p.id!==id);l.push(rec);localPut(l)}
     b.textContent='저장됨 ✓';render();refreshPJ();ovWarn()}catch(e){b.textContent='저장 실패';$('pjStat').textContent=e&&e.code==='quota_exceeded'?'저장 공간이 가득 찼습니다. 오래된 현장을 지워 주세요.':'저장하지 못했습니다. 편집 권한이 있는지 확인해 주세요.'}
@@ -3008,6 +3028,38 @@ addEventListener('keydown',e=>{if(TI>=0&&e.key==='Escape')tourEnd()});addEventLi
 
 /* ---- 고객 보기 ---- */
 const H1=document.querySelector('header h1'),H1T=H1.textContent,HSM=document.querySelector('header small'),HSMT=HSM.textContent;
+
+/* ==== 첫 화면: 내 현장 ==== */
+async function pjThumb(){const A=LA||layoutAll();if(!A.Ls.length)return '';const im=await svgPng(planSVG(A,800,550),420);if(!im)return '';const img=new Image();await new Promise(ok=>{img.onload=ok;img.onerror=ok;img.src=im.src});const c=document.createElement('canvas');c.width=300;c.height=Math.round(300*(img.height/img.width||.6));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.62)}
+async function pjPatch(id,patch){if(DB){const l=await listPJ(),p=l.find(x=>x.id===id);if(!p)return;const {id:_,...body}=p;await DB.doc('projects/'+id).set({...body,...patch})}else localPut(localList().map(p=>p.id===id?{...p,...patch}:p))}
+async function renamePJ(id,nm){nm=nm.trim();if(!nm)return;try{await pjPatch(id,{name:nm,updated:Date.now()})}catch(e){note('이름을 바꾸지 못했습니다.',1);return}if(S.pid===id){$('pjName').value=nm;hdrName()}PJC=null;note(`현장 이름을 '${nm}'(으)로 바꿨습니다.`)}
+function hdrName(){if(custOn())return;const n=$('pjName').value.trim()||S.info.site||'';H1.textContent=n||H1T;H1.title=n?'눌러서 현장 이름 바꾸기':'눌러서 현장 이름 적기'}
+H1.addEventListener('click',()=>{if(custOn()||H1.querySelector('input'))return;const cur=$('pjName').value.trim()||S.info.site||'';H1.innerHTML=`<input value="${esc(cur)}" placeholder="현장 이름" aria-label="현장 이름">`;const ip=H1.querySelector('input');ip.focus();ip.select();
+  let done=false;const fin=async ok=>{if(done)return;done=true;const v=ip.value.trim();if(ok&&v&&v!==cur){$('pjName').value=v;if(S.pid)await renamePJ(S.pid,v);else note(`현장 이름을 '${v}'(으)로 정했습니다. 저장하면 목록에 이 이름으로 들어갑니다.`)}hdrName()};
+  ip.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')fin(true);if(e.key==='Escape')fin(false)});ip.addEventListener('blur',()=>fin(true))});
+let HMP=0,HMS='';
+async function homeRender(){const l=(await listPJ().catch(()=>[])).slice().sort((a,b)=>(b.updated||0)-(a.updated||0)),q=$('hmQ').value.trim().replace(/\s/g,''),now=Date.now();
+  $('hmS').innerHTML='<option value="">모든 단계</option>'+STG.map(x=>`<option ${x===HMS?'selected':''}>${x}</option>`).join('');
+  const f=l.filter(p=>(!HMP||(now-(p.updated||0))<=HMP*864e5)&&(!HMS||(p.stage||'상담')===HMS)&&(!q||`${p.name||''}${p.cust||''}${p.tel||''}${p.addr||''}`.replace(/\s/g,'').includes(q)||(q.replace(/\D/g,'').length>=4&&(p.tel||'').replace(/\D/g,'').includes(q.replace(/\D/g,'')))));
+  $('hmN').textContent=`전체 ${l.length}곳${f.length!==l.length?` · 찾은 현장 ${f.length}곳`:''}`;
+  $('hmL').innerHTML=f.length?f.map(p=>`<div class="hc"><div class="th" data-hgo="${esc(p.id)}">${p.thumb?`<img src="${p.thumb}" alt="">`:'<span>그림 없음 · 다시 저장하면 생깁니다</span>'}</div><div class="bd"><div class="nm"><b data-hgo="${esc(p.id)}" title="${esc(p.name||'')}">${esc(p.name||'이름 없음')}</b><button class="ed2" data-hrn="${esc(p.id)}" title="이름 바꾸기" aria-label="이름 바꾸기">✎</button></div>
+    <div class="mt"><span class="stg" style="background:${STC[p.stage||'상담']}">${esc(p.stage||'상담')}</span>${esc(p.cust||'')}${p.total?` · ₩${won(p.total)}`:''}</div><div class="mt">${p.updated?new Date(p.updated).toLocaleString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):''}${S.pid===p.id?' · 지금 연 현장':''}</div>
+    <div class="ac"><button class="go" data-hgo="${esc(p.id)}">설계</button><button data-hcp="${esc(p.id)}" title="고객 정보 없이 설계만 복사">복사</button><button class="del" data-hdl="${esc(p.id)}" aria-label="삭제">🗑</button></div></div></div>`).join(''):`<div class="hmE">${l.length?'조건에 맞는 현장이 없습니다.':'아직 저장한 현장이 없습니다.<br>[+ 새로 설계하기]로 시작하고, 설계 화면의 [현장 목록 · 저장]에서 저장하면 여기에 모입니다.'}</div>`;
+  const L=$('hmL');L.querySelectorAll('[data-hgo]').forEach(b=>b.onclick=()=>{openPJ(b.dataset.hgo,l);homeOff();hdrName()});
+  L.querySelectorAll('[data-hcp]').forEach(b=>b.onclick=()=>{const p=l.find(x=>x.id===b.dataset.hcp);if(!p)return;try{loadState(JSON.parse(p.data));dupClean('(복사) '+(p.name||''));homeOff();hdrName();note(`'${p.name||''}'을 복사했습니다. 이름을 바꾸고 저장하세요.`)}catch(e){note('복사하지 못했습니다.',1)}});
+  L.querySelectorAll('[data-hrn]').forEach(b=>b.onclick=()=>{const nm=b.parentNode,p=l.find(x=>x.id===b.dataset.hrn);nm.innerHTML=`<input value="${esc(p.name||'')}" aria-label="현장 이름"><button class="ed2">확인</button>`;const ip=nm.querySelector('input');ip.focus();ip.select();let dn=false;
+    const fin=async ok=>{if(dn)return;dn=true;if(ok&&ip.value.trim()&&ip.value.trim()!==p.name)await renamePJ(p.id,ip.value);homeRender()};ip.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')fin(true);if(e.key==='Escape')fin(false)};ip.onblur=()=>fin(true)});
+  L.querySelectorAll('[data-hdl]').forEach(b=>b.onclick=async()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='삭제?';b.style.color='#b33';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='🗑';b.style.color=''}},2500);return}const id=b.dataset.hdl;try{if(DB)await DB.doc('projects/'+id).delete();else localPut(localList().filter(p=>p.id!==id))}catch(e){}if(S.pid===id)S.pid=null;PJC=null;homeRender()})}
+function homeOn(){$('home').hidden=false;document.body.style.overflow='hidden';homeRender();setTimeout(()=>{if(!matchMedia('(pointer:coarse)').matches)$('hmQ').focus()},100)}
+function homeOff(){$('home').hidden=true;document.body.style.overflow='';try{size()}catch(e){}}
+$('homeB').onclick=homeOn;$('hmX').onclick=homeOff;$('hmNew').onclick=()=>{$('pjNew').onclick();homeOff();hdrName();note('새 현장을 시작합니다. 위쪽 제목을 눌러 현장 이름을 적으세요.')};
+$('hmQ').oninput=homeRender;$('hmQ').addEventListener('keydown',e=>e.stopPropagation());$('hmS').onchange=e=>{HMS=e.target.value;homeRender()};
+$('hmP').onclick=e=>{const b=e.target.closest('[data-hp]');if(!b)return;HMP=+b.dataset.hp;$('hmP').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));homeRender()};
+try{$('hmOn').checked=localStorage.getItem('avoHome')!=='0'}catch(e){}$('hmOn').onchange=e=>{try{localStorage.setItem('avoHome',e.target.checked?'1':'0')}catch(er){}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('home').hidden)homeOff()});
+{const _rn2=renderNext;renderNext=function(C){_rn2(C);if(!H1.querySelector('input'))hdrName()}}
+$('pjSave').addEventListener('click',()=>setTimeout(hdrName,1600));
+setTimeout(async()=>{try{if(localStorage.getItem('avoHome')==='0'||location.hash.startsWith('#avo='))return}catch(e){}const l=await listPJ().catch(()=>[]);if(l.length)homeOn()},900);
 function setCust(on){custBase=null;document.body.classList.toggle('cust',on);sel=null;if(draw)endDraw();H1.textContent=on?'설계 제안':H1T;HSM.textContent=on?(S.info.site||S.info.cust?`${S.info.cust||''} ${S.info.site||''}`.trim():'AVO KITCHEN'):HSMT;
   if(!on)ctl.autoRotate=false;setMode('3d');render();requestAnimationFrame(()=>{size();camAll()})}
 $('custBtn').onclick=()=>setCust(true);$('custX').onclick=()=>setCust(false);
